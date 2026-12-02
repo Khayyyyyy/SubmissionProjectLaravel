@@ -7,12 +7,18 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     public function up(): void
-{
-    Schema::create('jurusans', function (Blueprint $table) {
-        $table->id();
-        $table->string('kode', 5)->unique();
-        $table->string('nama', 100);
-        $table->timestamps();
-    });
-}
+    {
+        Schema::table('jurusans', function (Blueprint $table) {
+            $table->string('jenjang', 20)->nullable()->after('nama');
+            $table->string('akreditasi', 10)->nullable()->after('jenjang');
+            $table->text('keterangan')->nullable()->after('akreditasi');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('jurusans', function (Blueprint $table) {
+            $table->dropColumn(['jenjang', 'akreditasi', 'keterangan']);
+        });
+    }
 };
